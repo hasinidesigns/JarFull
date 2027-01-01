@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Jarful gratitude journal</title>
-<meta name="claude:search" content="Jarful is an illustrated gratitude journal. You write a note on ripped paper, and an avatar you design rolls it into a scroll, climbs a ladder and drops it in a glass jar. It has optional swappable prompts, a calendar with no streaks, past notes to pull out, and a page on the research behind gratitude. Bright hills, sky and chunky rounded lettering. Also: gratitude jar, daily diary, habit tracker.">
+<meta name="claude:search" content="Jarful is a calm gratitude journal. You write a note on torn paper, and a small figure you design rolls it into a scroll, climbs a ladder and places it in a glass jar. It has optional swappable prompts, a calendar with no streaks, past notes to pull out, and a page on the research behind gratitude. Cream paper, burgundy ink line drawings and a soft serif. Also: gratitude jar, daily diary, habit tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Titan+One&family=Patrick+Hand&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Figtree:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="style.css">
 </head><body>
 <header><a class="logo" href="#today">Jarful</a>
@@ -18,20 +18,6 @@
 
 <main>
 <section id="v-today" class="view stage">
- <svg class="bg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-  <g class="stars" fill="#fff6d8"></g>
-  <g class="orb"><circle cx="1010" cy="170" r="88" opacity=".22"/><circle cx="1010" cy="170" r="58"/></g>
-  <g class="cloud"><g id="cl1" transform="translate(560 190)"><path d="M0 60C-34 60-40 18-6 14C-2-20 46-30 62-2C88-22 128-2 118 26C150 28 146 60 118 60Z"/></g><path transform="translate(1180 300) scale(1.25)" d="M0 60C-34 60-40 18-6 14C-2-20 46-30 62-2C88-22 128-2 118 26C150 28 146 60 118 60Z"/></g>
-  <path fill="var(--m1)" d="M0 610C120 560 190 440 300 470S470 590 590 560S800 430 930 480S1180 610 1440 500V900H0Z"/>
-  <path fill="var(--m2)" d="M0 660C160 560 330 620 480 640S760 560 930 600S1250 640 1440 590V900H0Z"/>
-  <path fill="var(--water)" d="M330 690C480 640 840 640 1130 690L1200 780H260Z"/>
-  <path d="M520 684H640M700 704H860M590 722H680M880 684H960" stroke="#fff" stroke-opacity=".5" stroke-width="5" stroke-linecap="round"/>
-  <path fill="var(--h1)" d="M0 690C140 620 330 650 480 740L520 900H0Z"/><path fill="var(--h1)" d="M1440 650C1300 620 1110 660 960 750L900 900H1440Z"/>
-  <g fill="var(--tree)"><path d="M664 640C650 618 654 584 666 566C680 584 684 618 672 640ZM700 642C688 624 692 596 702 580C714 596 718 624 708 642ZM1330 670C1298 610 1314 500 1338 456C1364 500 1378 610 1346 670ZM1262 676C1240 640 1248 570 1266 536C1286 570 1294 640 1274 676Z"/></g>
-  <g fill="var(--bush)"><path d="M210 740C180 690 240 650 280 676C300 636 370 640 380 684C424 676 440 720 420 750ZM1020 745C1000 700 1046 670 1080 690C1104 650 1160 664 1168 700C1210 694 1220 730 1204 756Z"/></g>
-  <path fill="var(--h2)" d="M0 770C240 690 470 712 720 722S1220 690 1440 752V900H0Z"/>
-  <path fill="var(--h3)" d="M0 850C300 790 560 838 800 842S1240 800 1440 840V900H0Z"/>
- </svg>
  <div class="left">
   <div id="write">
    <h1 id="hello">What’s one good thing?</h1>
@@ -49,28 +35,26 @@
   </div>
  </div>
  <div class="right" id="actors">
-  <svg id="scene" viewBox="0 0 690 560" role="img" aria-label="Your avatar standing beside a ladder and a glass jar"><defs><clipPath id="jc"><path id="jp" d="M352 226C318 240 308 270 308 312C308 390 326 450 334 492Q338 518 366 518H514Q542 518 546 492C554 450 572 390 572 312C572 270 562 240 528 226Z"/></clipPath><linearGradient id="gl" x1="0" x2="1"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#e9fbff" stop-opacity=".2"/><stop offset="1" stop-color="#bfe9f5" stop-opacity=".5"/></linearGradient></defs>
-   <g id="flowers"></g>
-   <ellipse cx="455" cy="522" rx="150" ry="14" fill="#0b3b2a" opacity=".22"/>
+  <svg id="scene" viewBox="0 0 780 536" role="img" aria-label="Your avatar standing beside a ladder and a glass jar"><defs><clipPath id="jc"><path id="jp" d="M352 226C318 240 308 270 308 312C308 390 326 450 334 492Q338 518 366 518H514Q542 518 546 492C554 450 572 390 572 312C572 270 562 240 528 226Z"/></clipPath><clipPath id="wc"><path id="wp" d="M34 204V88C34 46 64 14 104 14S174 46 174 88V204Z"/></clipPath></defs>
+   <rect x="-3000" y="520" width="7000" height="900" fill="var(--tint)"/>
+   <g id="window"><use href="#wp" class="pane"/><g clip-path="url(#wc)" class="view-out"><g class="o-day"><circle cx="132" cy="76" r="17"/><path d="M34 168Q70 140 104 158T174 146V204H34Z"/></g><g class="o-sunset"><circle cx="104" cy="160" r="26"/><path d="M34 168Q70 148 104 162T174 154V204H34Z"/></g><g class="o-night"><path d="M136 62A19 19 0 1 0 146 92A15 15 0 0 1 136 62Z"/><circle cx="66" cy="74" r="2"/><circle cx="84" cy="116" r="1.600"/><circle cx="152" cy="130" r="1.800"/><circle cx="58" cy="140" r="1.500"/></g></g><g class="draw"><use href="#wp"/><path class="bars-w" d="M104 14V204M34 112H174"/><path d="M24 204H184V213H24Z"/></g></g>
+   <g id="plant"></g>
+   <path class="draw" d="M-3000 520H4000"/>
    <g id="jar" tabindex="0" role="button" aria-label="Jar. Pull an old note out">
-    <use href="#jp" fill="url(#gl)"/><ellipse cx="440" cy="208" rx="86" ry="11" fill="#d9f4fa"/>
+    <use href="#jp" fill="#fffdf9" fill-opacity=".72"/><ellipse cx="440" cy="208" rx="86" ry="9" fill="#fffdf9" class="draw"/>
     <g id="scrolls" clip-path="url(#jc)"></g><g id="falling"></g>
-    <use href="#jp" fill="none" stroke="#f2fdff" stroke-width="7"/>
-    <path d="M330 300C328 380 342 430 348 474" stroke="#fff" stroke-width="11" stroke-linecap="round" fill="none" opacity=".75"/><path d="M548 290C556 330 550 380 544 410" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
-    <path d="M350 210V224Q440 240 530 224V210" fill="#d9f4fa" fill-opacity=".55" stroke="#f2fdff" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M348 236Q440 252 532 236" stroke="#f7626b" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g class="draw"><use href="#jp"/><path d="M354 209V222Q440 234 526 222V209"/><path d="M328 300C326 376 338 424 346 470M552 300C556 338 552 372 546 402" opacity=".45"/></g>
    </g>
-   <g id="ladder" stroke="#b36a35" stroke-width="11" stroke-linecap="round" fill="none"></g>
-   <g id="lid"><polygon points="0.0,-68.0 8.8,-50.1 28.5,-47.3 14.3,-33.4 17.6,-13.7 0.0,-23.0 -17.6,-13.7 -14.3,-33.4 -28.5,-47.3 -8.8,-50.1" fill="#ffce47" stroke="#ffce47" stroke-width="9" stroke-linejoin="round"/><path d="M0-62L12-46L26-44L14-32L16-18L0-24Z" fill="#f2a72e" opacity=".55"/><rect x="-108" y="-16" width="216" height="27" rx="13.500" fill="#f7626b"/><path d="M-96-9H60" stroke="#ffb0b0" stroke-width="5" stroke-linecap="round"/></g>
-   <ellipse id="shade" cy="522" rx="42" ry="8" fill="#0b3b2a" opacity=".25"/>
-   <g id="me"></g><g id="held"></g><g id="spark"></g>
+   <g id="ladder" fill="none" stroke-linecap="round"></g>
+   <g id="lid"><path class="draw" style="fill:var(--acc)" d="M0-58L6.500-43L23-41.500L10.500-31L14.500-15L0-23.500L-14.500-15L-10.500-31L-23-41.500L-6.500-43Z"/><rect class="draw" style="fill:#fffdf9" x="-102" y="-13" width="204" height="21" rx="5"/><path class="draw" d="M-90 2H64" opacity=".35"/></g>
+   <g id="me"></g><g id="held"></g>
   </svg>
   <a id="bubble" href="#avatar">Make me look like you</a>
   <button id="skip" class="soft" hidden>Skip</button>
  </div>
 </section>
 
-<section id="v-calendar" class="view page yellow" hidden><div class="wrap">
+<section id="v-calendar" class="view page" hidden><div class="wrap">
  <h1 tabindex="-1">Your good days</h1><p class="lede" id="calsum"></p>
  <div class="cols"><div class="card"><div class="mhead"><button class="ico" id="prev" aria-label="Previous month">‹</button><h2 id="mname"></h2><button class="ico" id="next" aria-label="Next month">›</button></div>
   <div id="dow" class="grid7" aria-hidden="true"></div><div id="grid" class="grid7"></div><button class="link" id="tocur">Back to this month</button></div>
@@ -78,27 +62,27 @@
  <h2 class="sec" id="shelfh">Your shelf</h2><div id="shelf"></div>
 </div></section>
 
-<section id="v-avatar" class="view page coral" hidden><div class="wrap">
+<section id="v-avatar" class="view page" hidden><div class="wrap">
  <h1 tabindex="-1">Make it look like you</h1><p class="lede">Or not like you at all. This is who carries your notes up the ladder.</p>
- <div class="maker"><div class="mirror"><svg id="mirror" viewBox="-130 -262 260 290" role="img" aria-label="Your avatar"></svg><label for="aname">Name</label><input id="aname" maxlength="24" placeholder="Optional" autocomplete="off"><button class="soft" id="dice">Surprise me</button></div>
+ <div class="maker"><div class="mirror"><svg id="mirror" viewBox="-100 -236 200 252" role="img" aria-label="Your avatar"></svg><label for="aname">Name</label><input id="aname" maxlength="24" placeholder="Optional" autocomplete="off"><button class="soft" id="dice">Surprise me</button></div>
  <div class="card"><div id="tabs" role="tablist" aria-label="What to change"></div><div id="opts" role="tabpanel"></div></div></div>
 </div></section>
 
-<section id="v-why" class="view page sky" hidden><div class="wrap">
+<section id="v-why" class="view page why" hidden><div class="wrap">
  <div class="whytop"><div><h1 tabindex="-1">Why write down good things?</h1>
  <p class="lede">Your mind gets used to good things quickly. The warm flat, the friend who always replies and the knee that stopped hurting all fade into the background. Gratitude is the practice of noticing them again, on purpose.</p>
  <p class="lede">It won’t fix your life. The effect in studies is small, and it’s real.</p></div>
- <svg viewBox="0 0 440 290" role="img" aria-label="Drawing: a mug that fades with each day, then is bright again once noticed" id="fade"></svg></div></div>
- <div class="band cream"><div class="wrap"><h2>What the studies found</h2>
+ <svg viewBox="0 0 460 210" role="img" aria-label="Drawing: a mug that fades with each day, then is bright again once noticed" id="fade"></svg></div></div>
+ <div class="band"><div class="wrap"><h2>What the studies found</h2>
  <div class="facts">
   <article><div id="people" role="img" aria-label="59 of 100 figures highlighted"></div><h3>A small, real lift</h3><p>Pooling 25 randomised trials with 6,745 people, expressing gratitude raised wellbeing slightly (g = 0.22). Put another way, about 59 in 100 people who practised ended up above the comparison group’s average. With no effect, it would be 50.</p><a href="https://link.springer.com/article/10.1007/s41042-023-00086-6">2023 meta-analysis</a></article>
-  <article><div class="bars"><div><b style="height:88%"></b><span>Once a week</span><em>Felt better</em></div><div><b class="lo" style="height:30%"></b><span>Three times</span><em>No gain</em></div></div><h3>More often isn’t better</h3><p>Students who counted their blessings once a week felt better over six weeks. Those who did it three times a week didn’t. One explanation is that repetition wears the freshness off. Bars show the direction, not exact scores.</p><a href="https://greatergood.berkeley.edu/article/item/tips_for_keeping_a_gratitude_journal">Greater Good Science Center, on Lyubomirsky’s study</a></article>
-  <article><svg viewBox="0 0 200 150" aria-hidden="true"><g stroke-width="7" stroke-linecap="round" fill="none"><circle cx="66" cy="62" r="28" fill="#f7626b" stroke="#f7626b"/><path d="M28 140C30 108 46 100 66 100S102 108 104 140Z" fill="#f7626b" stroke="#f7626b" stroke-linejoin="round"/><g stroke="#3f86dd" stroke-dasharray="2 13"><circle cx="138" cy="62" r="28"/><path d="M100 140C102 108 118 100 138 100S174 108 176 140"/></g></g></svg><h3>Imagining it gone works</h3><p>People who wrote about how they might never have met their partner felt more satisfied with the relationship than people who wrote about how they did meet. They also didn’t expect it to work.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2746912">Koo, Algoe, Wilson and Gilbert, 2008</a></article>
+  <article><div class="bars"><div><b style="height:80%"></b><span>Once a week</span><em>Felt better</em></div><div><b class="lo" style="height:30%"></b><span>Three times</span><em>No gain</em></div></div><h3>More often isn’t better</h3><p>Students who counted their blessings once a week felt better over six weeks. Those who did it three times a week didn’t. One explanation is that repetition wears the freshness off. Bars show the direction, not exact scores.</p><a href="https://greatergood.berkeley.edu/article/item/tips_for_keeping_a_gratitude_journal">Greater Good Science Center, on Lyubomirsky’s study</a></article>
+  <article><svg viewBox="0 0 200 150" aria-hidden="true"><g class="draw"><g style="fill:#8a2338"><circle cx="66" cy="62" r="24"/><path d="M28 142C30 110 46 100 66 100S102 110 104 142Z"/></g><g stroke-dasharray="1 7"><circle cx="136" cy="62" r="24"/><path d="M106 110Q118 100 136 100C156 100 172 110 174 142H110"/></g></g></svg><h3>Imagining it gone works</h3><p>People who wrote about how they might never have met their partner felt more satisfied with the relationship than people who wrote about how they did meet. They also didn’t expect it to work.</p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2746912">Koo, Algoe, Wilson and Gilbert, 2008</a></article>
  </div></div></div>
- <div class="band blue"><div class="wrap try"><div><h2>Try the imagining one</h2><p>Name something good you’ve stopped noticing. A person, a place, a habit, a chair.</p>
+ <div class="band deep"><div class="wrap try"><div><h2>Try the imagining one</h2><p>Name something good you’ve stopped noticing. A person, a place, a habit, a chair.</p>
   <form id="tryf"><label class="vh" for="thing">Something good</label><input id="thing" maxlength="60" placeholder="My walk to work" autocomplete="off"><button class="big">Take it away</button></form></div>
   <div class="trybox" id="tryout" aria-live="polite"><p>It’ll disappear, just for a minute.</p></div></div></div>
- <div class="band cream"><div class="wrap"><h2>How to keep it from going stale</h2>
+ <div class="band"><div class="wrap"><h2>How to keep it from going stale</h2>
  <div class="tips"><div><h3>Go deep on one thing</h3><p>“Sam saved me the corner piece” does more than “friends, food, family”. Detail on one thing <a href="https://ggia.berkeley.edu/practice/gratitude_journal">carries more benefit than a long list</a>.</p></div>
  <div><h3>Write when you mean it</h3><p>A few honest notes beat a daily chore. Choose your own days in Settings, or none at all.</p></div>
  <div><h3>Change the angle</h3><p>The same question loses its pull. Prompts here change daily, don’t repeat until you’ve been through them, and show up less if you swap them away.</p></div>
@@ -106,7 +90,7 @@
  <div class="care"><h2>When gratitude isn’t the right tool</h2><p>You don’t have to be grateful for something that hurt you, and a bad day can just be a bad day. Across 27 studies, gratitude exercises eased anxiety and depression only modestly, and the authors suggest people looking for relief use approaches with stronger evidence. If low mood or worry is sticking around, a doctor or therapist is a better first step than a journal.</p><a href="https://link.springer.com/article/10.1007/s10902-020-00236-6">Cregg and Cheavens, Journal of Happiness Studies</a></div></div></div>
 </section>
 
-<section id="v-options" class="view page mint" hidden><div class="wrap narrow">
+<section id="v-options" class="view page" hidden><div class="wrap narrow">
  <h1 tabindex="-1">Make it fit you</h1><p class="lede">Changes save as you make them.</p><div id="setts"></div>
 </div></section>
 </main>
