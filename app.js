@@ -109,9 +109,9 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
  const d=forDay||key(),first=!on(d).length,mode=P('climb'),n={id:rid(),d,t:Date.now(),text,c:all().length%RIBBON.length};
  if(P('prompts')){const c=current();n.p=c.t;if(c===auto)setPrompt(c)}
  const from=$('paper').getBoundingClientRect();
- busy=true;S.draft='';saveNote(n); // saved first, so closing the tab mid-climb loses nothing
+ busy=true;S.draft='';saveNote(n); // saved first, so closing the tab mid-throw loses nothing
  const back=forDay;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
- if(!(calm||mode==='never'||(mode==='first'&&!first)))await climb(n,from);
+ if(!(calm||mode==='never'||(mode==='first'&&!first)))await toss(n,from);
  $('note').value='';busy=false;more=false;forDay=null;
  $('write').style.opacity='';$('write').inert=false;
  if(P('prompts')&&P('perDay')!==1)setPrompt(choose(current().id));
@@ -121,10 +121,6 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;
 
 // ---------- scene ----------
 const scene=$('scene');
-const BASE=[192,520],TOP=[318,214];const along=y=>BASE[0]+(BASE[1]-y)/(BASE[1]-TOP[1])*(TOP[0]-BASE[0]);
-{let r='';for(let y=496;y>226;y-=32)r+=`M${along(y)-22} ${y}H${along(y)+22}`;
- const rails=`M${BASE[0]-22} ${BASE[1]-2}L${TOP[0]-22} ${TOP[1]}M${BASE[0]+22} ${BASE[1]-2}L${TOP[0]+22} ${TOP[1]}`;
- $('ladder').innerHTML=[[r,7,3.4],[rails,9,5]].map(([d,o,w])=>`<path stroke="var(--draw)" stroke-width="${o}" d="${d}"/><path stroke="var(--rail)" stroke-width="${w}" d="${d}"/>`).join('')}
 const roll=c=>`<rect x="-30" y="-9" width="58" height="18" rx="5" fill="#fffdf9" stroke="${INK}" stroke-width="1.800"/><ellipse cx="27" rx="5" ry="9" fill="#ffe9bd" stroke="${INK}" stroke-width="1.800"/><path d="M27-4Q30 0 27 3" fill="none" stroke="${INK}" stroke-width="1.400"/><rect x="-8" y="-9" width="8" height="18" fill="${c}" stroke="${INK}" stroke-width="1.400"/>`;
 const SPOT=i=>{const r=i/5|0,c=i%5,half=82+r*5;return[440+(c-2)*half/2.3+(r%2?9:-9),500-r*36+hash('j'+i)%9,(hash('t'+i)%44)-22]};
 function jarNotes(){const a=all(),n=a.length;const start=n?Math.floor((n-1)/PER_JAR)*PER_JAR:0;return a.slice(start)}
@@ -140,20 +136,24 @@ function drawPlant(){ // one new leaf per day written, and it never wilts
    lv+=`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s} 1) rotate(${-28-i*5})" d="M0 0C7-10 21-11 29-3C21 6 8 7 0 0Z" fill="${['#f59a6b','#ffd45e','#f4a3bd','#a98be0'][(i*3+j)%4]}"/>`}});
  $('plant').innerHTML=`<g class="draw">${st}${lv}<path style="fill:#fffdf9" d="M680 440H732L726 489H686Z"/><path d="M682 454H730"/><path style="fill:#ffd97a" d="M650 489H756V503H650Z"/><path style="fill:#3c63c4" d="M660 503H764V519H660Z"/></g>`}
 function setSky(){const h=new Date().getHours(),s=P('sky');document.body.dataset.sky=s!=='auto'?s:h>=20||h<6?'night':h>=17||h<8?'sunset':'day'}
-const HOME=[104,519];let lookTo=[0,0];
-function place(x,y,p,face=1){$('me').setAttribute('transform',`translate(${x} ${y}) scale(${face} 1)`);pose($('me'),p)}
+const HOME=[150,519];let lookTo=[0,0];
+function place(x,y,p,face=1){$('me').setAttribute('transform',`translate(${x} ${y}) rotate(${p.rot||0}) scale(${face} 1)`);pose($('me'),p)}
 const lid=(x,y,r)=>$('lid').setAttribute('transform',`translate(${x} ${y}) rotate(${r})`);
 function drawScene(){if(busy)return;setSky();$('me').innerHTML=avatar(look());place(...HOME,{lx:lookTo[0],ly:lookTo[1]});lid(440,198,0);$('held').innerHTML=$('falling').innerHTML='';drawScrolls();drawPlant();$('bubble').hidden=!!P('look');
- const n=jarNotes().length;scene.setAttribute('aria-label',`Your avatar beside a ladder and a jar holding ${plural(n,'note')}`)}
-addEventListener('pointermove',e=>{if(busy||$('v-today').hidden)return;const m=scene.getScreenCTM();if(!m)return;const x=e.clientX-(m.a*104+m.e),y=e.clientY-(m.d*338+m.f),d=Math.hypot(x,y)||1,k=Math.min(1,d/160);lookTo=[x/d*6*k,y/d*4*k];
+ const n=jarNotes().length;scene.setAttribute('aria-label',`Your avatar beside a jar holding ${plural(n,'note')}`)}
+addEventListener('pointermove',e=>{if(busy||$('v-today').hidden)return;const m=scene.getScreenCTM();if(!m)return;const x=e.clientX-(m.a*HOME[0]+m.e),y=e.clientY-(m.d*338+m.f),d=Math.hypot(x,y)||1,k=Math.min(1,d/160);lookTo=[x/d*6*k,y/d*4*k];
  pose($('me'),{lx:lookTo[0],ly:lookTo[1],tilt:x/d*2*k})});
 
 let rush=1;
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
 const tw=(ms,f)=>new Promise(done=>{let t=0,last=performance.now();const step=now=>{t+=(now-last)*rush/ms;last=now;t>=1?(f(1),done()):(f(Math.max(0,t)),requestAnimationFrame(step))};requestAnimationFrame(step)});
 $('skip').onclick=()=>{rush=25};
-// walking and climbing: limbs follow a phase, the scroll stays in the raised hand
-async function climb(n,from){
+// three throws take turns; each has a wind-up (w) and a release (r): right hand, left hand, lean, crouch, hop
+const THROWS=[
+ {w:{ra:[-24,-190],la:[-44,-128],rot:-8,dy:4},r:{ra:[54,-192],la:[-30,-92],rot:7,dy:0},over:26}, // overarm
+ {w:{ra:[-22,-100],la:[-40,-112],rot:-6,dy:8},r:{ra:[56,-180],la:[-34,-96],rot:5,dy:0},over:-30}, // underarm
+ {w:{ra:[30,-202],la:[-32,-198],rot:0,dy:13},r:{ra:[36,-210],la:[-36,-196],rot:3,dy:0},over:0,hop:34}]; // jump shot
+async function toss(n,from){
  rush=1;$('skip').hidden=false;$('bubble').hidden=true;drawScrolls(n.id);
  const idx=jarNotes().findIndex(x=>x.id===n.id),col=RIBBON[n.c],held=$('held');
  const ghost=$('paper').parentNode.cloneNode(true);ghost.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
@@ -177,27 +177,30 @@ async function climb(n,from){
  held.innerHTML=roll(col);
  const hold=(x,y,hx,hy,r)=>held.setAttribute('transform',`translate(${x+hx} ${y+hy}) rotate(${r})`);
  await tw(450,t=>{const e=ease(t);place(...HOME,{la:[mix(-8,-27,e),mix(-209,-88,e)],ra:[mix(10,42,e),mix(-209,-192,e)]});hold(...HOME,mix(2,42,e),mix(-221,-199,e),mix(90,-8,e))});
- // 3. walk to the ladder
- const walk=(x0,x1,ms,steps,carry)=>tw(ms,t=>{const a=t*steps*Math.PI,x=mix(x0,x1,t),s=Math.sin(a),c=Math.cos(a),b=-Math.abs(s)*1.5,k=Math.min(1,t*6,(1-t)*6);
-  place(x,519,{ll:[-8+c*13*k,-Math.max(0,s)*8],rl:[8-c*13*k,-Math.max(0,-s)*8],la:[-27-c*7*k,-88],ra:carry?[42,-192+b]:[27+c*7*k,-88],dy:b,lx:5});if(carry)hold(x,519,42,-199+b,-8)});
- await walk(HOME[0],BASE[0],1100,4,true);
- // 4. climb
- const Y1=360;
- const up=(a,b,ms,carry)=>tw(ms,t=>{const y=mix(a,b,t),x=along(y),s=Math.sin(Math.abs(y-519)/32*Math.PI);
-  place(x,y,{ll:[-9,-Math.max(0,s)*24],rl:[9,-Math.max(0,-s)*24],la:[25,-118-s*11],ra:carry?[42,-192]:[46,-146+s*11],lx:4,ly:-3,tilt:s*1.2});if(carry)hold(x,y,42,-199,-8)});
- await up(519,Y1,2200,true);
- // 5. let it go over the jar
- const X1=along(Y1),[ex,ey,er]=SPOT(idx);
- await tw(600,t=>{const e=ease(t);place(X1,Y1,{la:[25,-118],ra:[mix(42,72,e),mix(-192,-176,e)],tilt:3*e,lx:5,ly:-1});hold(X1,Y1,mix(42,80,e),mix(-199,-182,e),mix(-8,14,e))});
- const x0=X1+80,y0=Y1-182;
- await tw(480,t=>{held.setAttribute('transform',`translate(${mix(x0,430,t)} ${mix(y0,208,t*t)-16*Math.sin(t*Math.PI)}) rotate(${mix(14,70,t)})`);place(X1,Y1,{la:[25,-118],ra:[72,-176],tilt:3,lx:6,ly:3*t})});
+ // 3. wind up, then throw
+ const [HX,HY]=HOME,T=THROWS[all().length%3],[ex,ey,er]=SPOT(idx),J=440;
+ const spot=p=>{const a=(p.rot||0)*Math.PI/180,[x,y]=[p.ra[0],p.ra[1]-7];return[HX+x*Math.cos(a)-y*Math.sin(a),HY+(p.up||0)+x*Math.sin(a)+y*Math.cos(a)]};
+ const act=p=>{place(HX,HY+(p.up||0),p);return spot(p)};
+ const blend=(a,b,e)=>({ra:a.ra.map((v,i)=>mix(v,b.ra[i],e)),la:a.la.map((v,i)=>mix(v,b.la[i],e)),rot:mix(a.rot,b.rot,e),dy:mix(a.dy,b.dy,e),lx:5,ly:-2});
+ const carry=(p,ang)=>{const[x,y]=act(p);held.setAttribute('transform',`translate(${x} ${y}) rotate(${ang})`)};
+ const stand={ra:[42,-192],la:[-27,-88],rot:0,dy:0},up=T.hop||0;
+ await tw(620,t=>{const e=ease(t);carry(blend(stand,T.w,e),mix(-8,-34,e))});
+ await tw(170,()=>{}); // a beat of aim
+ await tw(up?260:200,t=>{const p=blend(T.w,T.r,t);p.ra[1]-=T.over*Math.sin(t*Math.PI);p.up=-up*Math.sin(t*Math.PI/2);carry(p,mix(-34,20,t))});
+ const [x0,y0]=spot({...T.r,up:-up}),ARC=T.hop?100:128;
+ const follow={...T.r,ra:[46,-150],la:[-32,-94]};
+ await tw(880,t=>{const x=mix(x0,J,t),y=mix(y0,204,t)-4*ARC*t*(1-t);held.setAttribute('transform',`translate(${x} ${y}) rotate(${mix(20,450,t)})`);
+  const p=blend(T.r,follow,ease(t));p.up=-up*Math.max(0,1-(t*2.6)**2);p.lx=6;p.ly=mix(-3,1,t)-3*Math.sin(t*Math.PI);p.tilt=-5*Math.sin(t*Math.PI);act(p)});
+ // 4. in it goes
  held.innerHTML='';const f=$('falling');f.innerHTML=roll(col);
- await tw(700,t=>{const q=ease(t);f.setAttribute('transform',`translate(${mix(430,ex,q)} ${mix(208,ey,t*t)}) rotate(${mix(70,er,q)})`);place(X1,Y1,{la:[25,-118],ra:[mix(72,30,q),mix(-176,-150,q)],tilt:4,lx:6,ly:4})});
+ await tw(520,t=>{f.setAttribute('transform',`translate(${mix(J,ex,ease(t))} ${mix(204,ey,t*t)}) rotate(${mix(90,er,t)})`);act({...follow,lx:6,ly:3*t})});
  f.innerHTML='';f.removeAttribute('transform');drawScrolls();drawPlant();
- await tw(350,()=>{}); // a moment to look
- // 6. back down, and the lid goes back on
- await Promise.all([up(Y1,519,1500,false),tw(1500,t=>{const e=ease(t);lid(mix(600,440,e),mix(414,198,1-(1-e)**2)-Math.sin(t*Math.PI)*40,mix(84,0,e))})]);
- await walk(BASE[0],HOME[0],900,3,false);
+ // 5. a small cheer while the jar settles and the lid goes back on
+ const jar=$('jar'),rest={ra:[27,-88],la:[-27,-88],rot:0,dy:0},yay={ra:[34,-204],la:[-34,-204],rot:0,dy:0};
+ await Promise.all([tw(420,t=>jar.setAttribute('transform',`rotate(${1.1*Math.sin(t*Math.PI*3)*(1-t)} 440 518)`)),
+  tw(1250,t=>{const a=Math.min(1,t/.28),b=Math.max(0,(t-.62)/.38),p=b?blend(yay,rest,ease(b)):blend(follow,yay,ease(a));p.up=-14*Math.max(0,Math.sin(Math.min(1,Math.max(0,(t-.1)/.4))*Math.PI));p.lx=5*(1-b);act(p)}),
+  tw(1250,t=>{const e=ease(t);lid(mix(600,440,e),mix(414,198,1-(1-e)**2)-Math.sin(t*Math.PI)*40,mix(84,0,e))})]);
+ jar.removeAttribute('transform');
  $('skip').hidden=true}
 
 // ---------- pulling a note out ----------
@@ -266,7 +269,7 @@ function drawSet(){const own=P('own');
  <div class="card"><h2>Prompts</h2><p>A new one each day, always optional. Swap any you don’t like and they’ll come up less.</p>${chips('prompts',[[true,'Show a prompt'],[false,'Blank page']],P('prompts'))}
  ${P('prompts')?`<p class="sub">Kinds you’d like</p>${chips('kinds',Object.entries(KINDS).map(([k,[t,d]])=>[k,`${t}<span>${d}</span>`]),P('kinds')).replace('class="chips"','class="chips kinds"')}
  <p class="sub">Your own prompts</p><ul>${own.map(o=>`<li><span>${esc(o.t)}</span><button class="link" data-s="rm" data-v="${esc(o.id)}">Remove</button></li>`).join('')}</ul><form id="ownf"><label class="vh" for="ownt">New prompt</label><input id="ownt" maxlength="160" placeholder="What did the kids say today?" autocomplete="off"><button>Add</button></form>`:''}</div>
- <div class="card"><h2>The climb</h2><p>How often your avatar carries the note up the ladder.</p>${chips('climb',[['every','Every note'],['first','First note of the day'],['never','Never, just save it']],P('climb'))}</div>
+ <div class="card"><h2>The throw</h2><p>How often your avatar throws the note into the jar.</p>${chips('climb',[['every','Every note'],['first','First note of the day'],['never','Never, just save it']],P('climb'))}</div>
  <div class="card"><h2>Look</h2><p class="sub">Sky</p>${chips('sky',[['auto','Match the time'],['day','Day'],['sunset','Sunset'],['night','Night']],P('sky'))}<p class="sub">Lettering for your notes</p>${chips('font',[['hand','Flowing'],['plain','Plain and clear']],P('font'))}</div>
  <div class="card"><h2>Your notes</h2><p>${plural(all().length,'note')} kept. Copy them as text to back them up somewhere else.</p><div class="row"><button class="soft" data-s="copy">Copy all notes</button>${wipe?'<button class="big" data-s="wipe2">Yes, delete every note</button><button class="soft" data-s="wipe0">Keep them</button>':'<button class="link" data-s="wipe1">Delete all notes</button>'}</div></div>`}
 $('setts').addEventListener('submit',e=>{e.preventDefault();const t=$('ownt').value.trim();if(t){setP('own',[...P('own'),{id:rid(),t}]);drawSet();$('ownt').focus()}});

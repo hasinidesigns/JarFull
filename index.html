@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Jarful gratitude journal</title>
-<meta name="claude:search" content="Jarful is a calm gratitude journal. You write a note on torn paper, and a small figure you design rolls it into a scroll, climbs a ladder and places it in a glass jar. It has optional swappable prompts, a calendar with no streaks, past notes to pull out, and a page on the research behind gratitude. Soft grainy gradients in butter, peach, pink, lilac and sky blue, with an elegant italic serif. Also: gratitude jar, daily diary, habit tracker.">
+<meta name="claude:search" content="Jarful is a calm gratitude journal. You write a note on torn paper, and a small figure you design rolls it into a scroll, throws it into a glass jar. It has optional swappable prompts, a calendar with no streaks, past notes to pull out, and a page on the research behind gratitude. Soft grainy gradients in butter, peach, pink, lilac and sky blue, with an elegant italic serif. Also: gratitude jar, daily diary, habit tracker.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600&display=swap">
@@ -35,9 +35,9 @@
   </div>
  </div>
  <div class="right" id="actors">
-  <svg id="scene" viewBox="0 110 780 426" role="img" aria-label="Your avatar standing beside a ladder and a glass jar"><defs><radialGradient id="gg"><stop offset="0" stop-color="#ffe27a"/><stop offset=".34" stop-color="#ffb067" stop-opacity=".95"/><stop offset=".62" stop-color="#f58bb4" stop-opacity=".7"/><stop offset=".84" stop-color="#b892f0" stop-opacity=".35"/><stop offset="1" stop-color="#b892f0" stop-opacity="0"/></radialGradient><clipPath id="jc"><path id="jp" d="M352 226C318 240 308 270 308 312C308 390 326 450 334 492Q338 518 366 518H514Q542 518 546 492C554 450 572 390 572 312C572 270 562 240 528 226Z"/></clipPath></defs>
+  <svg id="scene" viewBox="0 110 780 426" role="img" aria-label="Your avatar standing beside a glass jar"><defs><radialGradient id="gg"><stop offset="0" stop-color="#ffe27a"/><stop offset=".34" stop-color="#ffb067" stop-opacity=".95"/><stop offset=".62" stop-color="#f58bb4" stop-opacity=".7"/><stop offset=".84" stop-color="#b892f0" stop-opacity=".35"/><stop offset="1" stop-color="#b892f0" stop-opacity="0"/></radialGradient><clipPath id="jc"><path id="jp" d="M352 226C318 240 308 270 308 312C308 390 326 450 334 492Q338 518 366 518H514Q542 518 546 492C554 450 572 390 572 312C572 270 562 240 528 226Z"/></clipPath></defs>
    <rect x="-3000" y="520" width="7000" height="900" fill="#fff" class="floor"/>
-   <g class="nightsky" fill="#fff3d6"><path d="M700 142A26 26 0 1 0 715 183A21 21 0 0 1 700 142Z" transform="translate(-92 22)"/><circle cx="46" cy="150" r="2.400"/><circle cx="150" cy="190" r="1.800"/><circle cx="236" cy="134" r="2.200"/><circle cx="352" cy="160" r="1.600"/><circle cx="560" cy="140" r="2"/><circle cx="614" cy="212" r="1.800"/></g>
+   <g class="nightsky" fill="#fff3d6"><path d="M700 142A26 26 0 1 0 715 183A21 21 0 0 1 700 142Z" transform="translate(-560 6)"/><circle cx="46" cy="150" r="2.400"/><circle cx="150" cy="190" r="1.800"/><circle cx="236" cy="134" r="2.200"/><circle cx="352" cy="160" r="1.600"/><circle cx="560" cy="140" r="2"/><circle cx="614" cy="212" r="1.800"/></g>
    <g id="plant"></g>
    <path class="draw" d="M-3000 520H4000"/>
    <g id="jar" tabindex="0" role="button" aria-label="Jar. Pull an old note out">
@@ -45,7 +45,6 @@
     <g id="scrolls" clip-path="url(#jc)"></g><g id="falling"></g>
     <g class="draw"><use href="#jp"/><path d="M354 209V222Q440 234 526 222V209"/><path d="M328 300C326 376 338 424 346 470M552 300C556 338 552 372 546 402" opacity=".45"/></g>
    </g>
-   <g id="ladder" fill="none" stroke-linecap="round"></g>
    <g id="lid"><path class="draw" style="fill:#ffd45e" d="M0-58L6.500-43L23-41.500L10.500-31L14.500-15L0-23.500L-14.500-15L-10.500-31L-23-41.500L-6.500-43Z"/><rect class="draw" style="fill:#fffdf9" x="-102" y="-13" width="204" height="21" rx="5"/><path class="draw" d="M-90 2H64" opacity=".35"/></g>
    <g id="me"></g><g id="held"></g>
   </svg>
@@ -63,7 +62,7 @@
 </div></section>
 
 <section id="v-avatar" class="view page" hidden><div class="wrap">
- <h1 tabindex="-1">Make it look like you</h1><p class="lede">Or not like you at all. This is who carries your notes up the ladder.</p>
+ <h1 tabindex="-1">Make it look like you</h1><p class="lede">Or not like you at all. This is who throws your notes into the jar.</p>
  <div class="maker"><div class="mirror"><svg id="mirror" viewBox="-100 -236 200 252" role="img" aria-label="Your avatar"></svg><label for="aname">Name</label><input id="aname" maxlength="24" placeholder="Optional" autocomplete="off"><button class="soft" id="dice">Surprise me</button></div>
  <div class="card"><div id="tabs" role="tablist" aria-label="What to change"></div><div id="opts" role="tabpanel"></div></div></div>
 </div></section>
