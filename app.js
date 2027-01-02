@@ -6,7 +6,7 @@ const day=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const fmt=(k,o={weekday:'long',day:'numeric',month:'long'})=>day(k).toLocaleDateString(undefined,o);
 const plural=(n,w)=>n+' '+w+(n===1?'':'s');
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>15;return(h>>>0)};
-const RIBBON=['#8a2338','#c98f88','#5f4a4b','#b5675a','#dcc0b2','#a4495c'];
+const RIBBON=['#f59a6b','#f28fb1','#f6cb5c','#a98be0','#7db4e8','#e67fc4'];
 const PER_JAR=30;
 
 // ---------- saving ----------
@@ -124,20 +124,22 @@ const scene=$('scene');
 const BASE=[192,520],TOP=[318,214];const along=y=>BASE[0]+(BASE[1]-y)/(BASE[1]-TOP[1])*(TOP[0]-BASE[0]);
 {let r='';for(let y=496;y>226;y-=32)r+=`M${along(y)-22} ${y}H${along(y)+22}`;
  const rails=`M${BASE[0]-22} ${BASE[1]-2}L${TOP[0]-22} ${TOP[1]}M${BASE[0]+22} ${BASE[1]-2}L${TOP[0]+22} ${TOP[1]}`;
- $('ladder').innerHTML=[[r,7,3.4],[rails,9,5]].map(([d,o,w])=>`<path stroke="${INK}" stroke-width="${o}" d="${d}"/><path stroke="#f3e6d8" stroke-width="${w}" d="${d}"/>`).join('')}
-const roll=c=>`<rect x="-30" y="-9" width="58" height="18" rx="5" fill="#fffdf9" stroke="${INK}" stroke-width="1.800"/><ellipse cx="27" rx="5" ry="9" fill="#f3e6d8" stroke="${INK}" stroke-width="1.800"/><path d="M27-4Q30 0 27 3" fill="none" stroke="${INK}" stroke-width="1.400"/><rect x="-8" y="-9" width="8" height="18" fill="${c}" stroke="${INK}" stroke-width="1.400"/>`;
+ $('ladder').innerHTML=[[r,7,3.4],[rails,9,5]].map(([d,o,w])=>`<path stroke="var(--draw)" stroke-width="${o}" d="${d}"/><path stroke="var(--rail)" stroke-width="${w}" d="${d}"/>`).join('')}
+const roll=c=>`<rect x="-30" y="-9" width="58" height="18" rx="5" fill="#fffdf9" stroke="${INK}" stroke-width="1.800"/><ellipse cx="27" rx="5" ry="9" fill="#ffe9bd" stroke="${INK}" stroke-width="1.800"/><path d="M27-4Q30 0 27 3" fill="none" stroke="${INK}" stroke-width="1.400"/><rect x="-8" y="-9" width="8" height="18" fill="${c}" stroke="${INK}" stroke-width="1.400"/>`;
 const SPOT=i=>{const r=i/5|0,c=i%5,half=82+r*5;return[440+(c-2)*half/2.3+(r%2?9:-9),500-r*36+hash('j'+i)%9,(hash('t'+i)%44)-22]};
 function jarNotes(){const a=all(),n=a.length;const start=n?Math.floor((n-1)/PER_JAR)*PER_JAR:0;return a.slice(start)}
-function drawScrolls(skip){$('scrolls').innerHTML=jarNotes().map((n,i)=>{if(n.id===skip)return'';const[x,y,r]=SPOT(i);return`<g transform="translate(${x} ${y}) rotate(${r})">${roll(RIBBON[n.c%6]||RIBBON[0])}</g>`}).join('')}
+function drawScrolls(skip){const c=jarNotes().filter(n=>n.id!==skip).length; // the jar glows a little more with each note
+ $('glow').style.transform=`scale(${c?.42+.58*c/PER_JAR:.3})`;$('glow').style.opacity=c?.6+.4*c/PER_JAR:.22;
+ $('scrolls').innerHTML=jarNotes().map((n,i)=>{if(n.id===skip)return'';const[x,y,r]=SPOT(i);return`<g transform="translate(${x} ${y}) rotate(${r})">${roll(RIBBON[n.c%6]||RIBBON[0])}</g>`}).join('')}
 const STEMS=[[-34,-92],[20,-150],[-14,-172],[48,-112],[2,-120]];
 function drawPlant(){ // one new leaf per day written, and it never wilts
  const k=Math.min(26,new Set(all().map(n=>n.d)).size),X=706,Y=442;let st='',lv='';
  STEMS.forEach(([ex,ey],j)=>{const n=Math.max(0,Math.ceil((k-j)/5));if(!n&&j)return;const top=Math.min(1,(n+.6)/6),c=[ex*.15,ey*.6];
   st+=`<path d="M${X} ${Y}${quad([X,Y],[X+c[0],Y+c[1]],[X+ex,Y+ey],Math.max(.2,top)).replace(/^M[^Q]*/,'')}"/>`;
   for(let i=0;i<n;i++){const t=(i+1)/6+.06,u=1-t,x=X+2*u*t*c[0]+t*t*ex,y=Y+2*u*t*c[1]+t*t*ey,s=(i+j)%2?1:-1;
-   lv+=`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s} 1) rotate(${-28-i*5})" d="M0 0C7-10 21-11 29-3C21 6 8 7 0 0Z" fill="${['#8a2338','#fffdf9','#e3c3b8'][(i*2+j)%3]}"/>`}});
- $('plant').innerHTML=`<g class="draw">${st}${lv}<path style="fill:#fffdf9" d="M680 440H732L726 489H686Z"/><path d="M682 454H730"/><path style="fill:#f3e6d8" d="M650 489H756V503H650Z"/><path style="fill:#8a2338" d="M660 503H764V519H660Z"/></g>`}
-function setSky(){const h=new Date().getHours(),s=P('sky');$('v-today').dataset.sky=s!=='auto'?s:h>=20||h<6?'night':h>=17||h<8?'sunset':'day'}
+   lv+=`<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s} 1) rotate(${-28-i*5})" d="M0 0C7-10 21-11 29-3C21 6 8 7 0 0Z" fill="${['#f59a6b','#ffd45e','#f4a3bd','#a98be0'][(i*3+j)%4]}"/>`}});
+ $('plant').innerHTML=`<g class="draw">${st}${lv}<path style="fill:#fffdf9" d="M680 440H732L726 489H686Z"/><path d="M682 454H730"/><path style="fill:#ffd97a" d="M650 489H756V503H650Z"/><path style="fill:#3c63c4" d="M660 503H764V519H660Z"/></g>`}
+function setSky(){const h=new Date().getHours(),s=P('sky');document.body.dataset.sky=s!=='auto'?s:h>=20||h<6?'night':h>=17||h<8?'sunset':'day'}
 const HOME=[104,519];let lookTo=[0,0];
 function place(x,y,p,face=1){$('me').setAttribute('transform',`translate(${x} ${y}) scale(${face} 1)`);pose($('me'),p)}
 const lid=(x,y,r)=>$('lid').setAttribute('transform',`translate(${x} ${y}) rotate(${r})`);
@@ -170,7 +172,7 @@ async function climb(n,from){
  const sheet=w=>{const L=-W/2,R=L+w;return`<rect x="${L}" y="${-H/2}" width="${w}" height="${H}" fill="#fffdf9" stroke="${INK}" stroke-width="1.800"/>${[-18,-6,6,18].map((y,i)=>`<path d="M${L+14} ${y}H${Math.max(L+14,R-14-i%2*22)}" stroke="${INK}" stroke-opacity=".5" stroke-width="1.800" stroke-linecap="round"/>`).join('')}`};
  // 2. roll it up
  await tw(1100,t=>{const e=ease(t),w=W*(1-e),r=3+e*6,x=-W/2+w;held.setAttribute('transform',`translate(${HOME[0]+e*W/2} ${PY+e*26})`);
-  held.innerHTML=(w>12?sheet(w):'')+`<rect x="${x-r}" y="${-H/2-1}" width="${r*2}" height="${H+2}" rx="${r*.5}" fill="#f8eee2" stroke="${INK}" stroke-width="1.800"/>`;
+  held.innerHTML=(w>12?sheet(w):'')+`<rect x="${x-r}" y="${-H/2-1}" width="${r*2}" height="${H+2}" rx="${r*.5}" fill="#fff1d0" stroke="${INK}" stroke-width="1.800"/>`;
   place(...HOME,{la:[mix(-44,-8,e),-209],ra:[mix(44,10,e),-209],ly:-4})});
  held.innerHTML=roll(col);
  const hold=(x,y,hx,hy,r)=>held.setAttribute('transform',`translate(${x+hx} ${y+hy}) rotate(${r})`);
@@ -217,7 +219,7 @@ function drawCal(){const y=month.getFullYear(),m=month.getMonth(),t=key(),by={};
  $('mname').textContent=month.toLocaleDateString(undefined,{month:'long',year:'numeric'});
  const len=new Date(y,m+1,0).getDate(),pad=(month.getDay()-first+7)%7;let h='<span></span>'.repeat(pad),c=0;
  for(let i=1;i<=len;i++){const k=key(new Date(y,m,i)),n=by[k];if(n)c++;
-  h+=`<button data-k="${k}" ${k>t?'disabled':''} class="${n?'has':''} ${k===t?'today':''}" aria-pressed="${k===sel}" aria-label="${esc(fmt(k))}${n?', '+plural(n.length,'note'):''}">${i}${n?`<i>${'<b></b>'.repeat(Math.min(3,n.length))}</i>`:''}</button>`}
+  h+=`<button data-k="${k}" ${k>t?'disabled':''} class="${n?'has':''} ${k===t?'today':''}" ${n?`style="--c:${RIBBON[n[0].c%6]||RIBBON[0]};--s:${[22,12,3][Math.min(3,n.length)-1]}%"`:''} aria-pressed="${k===sel}" aria-label="${esc(fmt(k))}${n?', '+plural(n.length,'note'):''}"><span>${i}</span></button>`}
  $('grid').innerHTML=h;const total=all().length;
  $('calsum').textContent=!total?'Days you write will light up here. Blank days stay blank, and nothing resets.':c?`${plural(c,'day')} with something good in ${month.toLocaleDateString(undefined,{month:'long'})}. Nothing here resets when you take a break.`:'Nothing written this month, and that’s fine. Your notes are all still here.';
  $('tocur').hidden=y===new Date().getFullYear()&&m===new Date().getMonth();$('next').disabled=new Date(y,m+1,1)>new Date();
@@ -229,7 +231,7 @@ function drawDay(){const q=$('find').value.trim().toLowerCase();
  $('dnotes').innerHTML=r.map(n=>noteCard(n)).join('')+`<p style="margin-top:14px"><button class="big" data-a="add">${r.length?'Add another':sel===key()?'Write today’s note':'Add a note for this day'}</button></p>`}
 function drawShelf(){const n=all().length,full=Math.floor(n/PER_JAR),a=all();$('shelf').hidden=$('shelfh').hidden=!n;if(!n)return;const js=[];
  for(let i=0;i<=full;i++){const c=Math.min(PER_JAR,n-i*PER_JAR);if(c>0)js.push([i,c])}
- $('shelf').innerHTML=js.map(([i,c])=>{const s=a.slice(i*PER_JAR,i*PER_JAR+c);return`<figure><figcaption>${c===PER_JAR?'Full jar':plural(c,'note')}</figcaption><svg viewBox="0 0 84 100" aria-hidden="true"><path class="draw" style="fill:#fffdf9" d="M18 26C8 32 6 42 8 54L14 88Q15 98 26 98H58Q69 98 70 88L76 54C78 42 76 32 66 26Z"/>${s.map((x,j)=>`<rect x="${20+(j%5)*9}" y="${88-(j/5|0)*10}" width="7.500" height="6" rx="1.500" fill="${RIBBON[x.c%6]}"/>`).join('')}<rect class="draw" style="fill:#fffdf9" x="14" y="17" width="56" height="9" rx="2"/><circle class="draw" style="fill:#8a2338" cx="42" cy="12" r="4.500"/></svg></figure>`}).join('')}
+ $('shelf').innerHTML=js.map(([i,c])=>{const s=a.slice(i*PER_JAR,i*PER_JAR+c);return`<figure><figcaption>${c===PER_JAR?'Full jar':plural(c,'note')}</figcaption><svg viewBox="0 0 84 100" aria-hidden="true"><path class="draw" style="fill:#fffdf9" d="M18 26C8 32 6 42 8 54L14 88Q15 98 26 98H58Q69 98 70 88L76 54C78 42 76 32 66 26Z"/>${s.map((x,j)=>`<rect x="${20+(j%5)*9}" y="${88-(j/5|0)*10}" width="7.500" height="6" rx="1.500" fill="${RIBBON[x.c%6]}"/>`).join('')}<rect class="draw" style="fill:#fffdf9" x="14" y="17" width="56" height="9" rx="2"/><circle class="draw" style="fill:#ffd45e" cx="42" cy="12" r="4.500"/></svg></figure>`}).join('')}
 $('prev').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);drawCal()};$('next').onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);drawCal()};
 $('tocur').onclick=()=>{const d=new Date();month=new Date(d.getFullYear(),d.getMonth(),1);sel=key();drawCal()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.k;editing=null;$('find').value='';drawCal();$('grid').querySelector(`[data-k="${sel}"]`)?.focus();if(innerWidth<861)$('daycard').scrollIntoView({behavior:'smooth',block:'nearest'})};
@@ -265,7 +267,7 @@ function drawSet(){const own=P('own');
  ${P('prompts')?`<p class="sub">Kinds you’d like</p>${chips('kinds',Object.entries(KINDS).map(([k,[t,d]])=>[k,`${t}<span>${d}</span>`]),P('kinds')).replace('class="chips"','class="chips kinds"')}
  <p class="sub">Your own prompts</p><ul>${own.map(o=>`<li><span>${esc(o.t)}</span><button class="link" data-s="rm" data-v="${esc(o.id)}">Remove</button></li>`).join('')}</ul><form id="ownf"><label class="vh" for="ownt">New prompt</label><input id="ownt" maxlength="160" placeholder="What did the kids say today?" autocomplete="off"><button>Add</button></form>`:''}</div>
  <div class="card"><h2>The climb</h2><p>How often your avatar carries the note up the ladder.</p>${chips('climb',[['every','Every note'],['first','First note of the day'],['never','Never, just save it']],P('climb'))}</div>
- <div class="card"><h2>Look</h2><p class="sub">Light in the window</p>${chips('sky',[['auto','Match the time'],['day','Day'],['sunset','Sunset'],['night','Night']],P('sky'))}<p class="sub">Lettering for your notes</p>${chips('font',[['hand','Flowing'],['plain','Plain and clear']],P('font'))}</div>
+ <div class="card"><h2>Look</h2><p class="sub">Sky</p>${chips('sky',[['auto','Match the time'],['day','Day'],['sunset','Sunset'],['night','Night']],P('sky'))}<p class="sub">Lettering for your notes</p>${chips('font',[['hand','Flowing'],['plain','Plain and clear']],P('font'))}</div>
  <div class="card"><h2>Your notes</h2><p>${plural(all().length,'note')} kept. Copy them as text to back them up somewhere else.</p><div class="row"><button class="soft" data-s="copy">Copy all notes</button>${wipe?'<button class="big" data-s="wipe2">Yes, delete every note</button><button class="soft" data-s="wipe0">Keep them</button>':'<button class="link" data-s="wipe1">Delete all notes</button>'}</div></div>`}
 $('setts').addEventListener('submit',e=>{e.preventDefault();const t=$('ownt').value.trim();if(t){setP('own',[...P('own'),{id:rid(),t}]);drawSet();$('ownt').focus()}});
 $('setts').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const{s,v}=b.dataset;
@@ -283,7 +285,7 @@ $('setts').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const{s
 $('people').innerHTML=Array.from({length:100},(_,i)=>`<i class="${i<59?'y':''}"></i>`).join('');
 const MUG='<path d="M0 0H76V46Q76 72 50 72H26Q0 72 0 46Z"/><path d="M76 12C104 8 104 52 73 50"/>';
 $('fade').innerHTML=[[10,1,'Day 1'],[126,.45,'Day 20'],[242,.16,'Day 90']].map(([x,o,t])=>`<g transform="translate(${x} 86) scale(.84)" class="draw" opacity="${o}">${MUG}</g><text x="${x+32}" y="178">${t}</text>`).join('')
- +`<g transform="translate(358 86) scale(.84)" class="draw"><g style="fill:#8a2338">${MUG.replace('<path d="M76','<path style="fill:none" d="M76')}</g><path d="M26-14Q18-26 26-36T26-58M50-14Q42-26 50-36T50-58"/></g><text x="390" y="178">Noticed again</text>`;
+ +`<g transform="translate(358 86) scale(.84)" class="draw"><g style="fill:#f59a6b">${MUG.replace('<path d="M76','<path style="fill:none" d="M76')}</g><path d="M26-14Q18-26 26-36T26-58M50-14Q42-26 50-36T50-58"/></g><text x="390" y="178">Noticed again</text>`;
 $('tryf').onsubmit=e=>{e.preventDefault();const t=$('thing').value.trim();if(!t){$('thing').focus();return}
  const o=$('tryout');o.innerHTML='<b></b><p>It was never there. What’s different about this week? Who or what would you go looking for instead?</p><p>And now it’s back.</p><button class="soft">Write about it</button>';o.querySelector('b').textContent=t;
  o.querySelector('button').onclick=()=>{setP('prompts',true);setP('today',{d:key(),id:'try',t:`Picture your week without this: ${t}. What would be missing?`});more=true;forDay=null;location.hash='today'}};
@@ -294,7 +296,7 @@ const draw=()=>({today:drawToday,calendar:drawCal,avatar:drawMaker,options:drawS
 function refresh(){document.body.classList.toggle('plain',P('font')==='plain');
  if(busy||editing||document.activeElement?.id==='ownt')return;draw()}
 function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'today',moved=view&&v!==view;view=v;
- VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.body.dataset.view=v;setSky();document.querySelectorAll('#v-'+v+' .perch').forEach(p=>{p.innerHTML=avatar(look());pose(p,{ra:[44,-196]})});document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(v!=='today'&&!busy){forDay=null}wipe=false;editing=null;refresh();
  if(moved){scrollTo(0,0);v==='today'?(!$('write').hidden&&innerWidth>860&&$('note').focus({preventScroll:true})):$('v-'+v).querySelector('h1').focus({preventScroll:true})}}
 addEventListener('hashchange',route);

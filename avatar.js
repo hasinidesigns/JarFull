@@ -1,10 +1,10 @@
 // The little person. avatar(look) returns SVG markup; pose(el, p) moves its limbs.
 // Origin is the ground between the feet; y goes up as negative numbers.
-const INK='#6d1c30',PAPER='#fffdf9';
+const INK='#2a3163';
 const SKIN=['#f8e3d3','#efcfb4','#deb18d','#c69168','#a87350','#8a5a40','#704532','#5c3629'];
 // Order matters: saved avatars store the position in these lists.
-const HAIR=['#2f2629','#4a3229','#6f4a35','#9a7149','#cdb07a','#9c5236','#9a9492','#ebe4d8','#a8606a','#5f7387','#5d7263','#75647f'];
-const CLOTH=['#8a2338','#b9825a','#d9bd84','#6f8069','#a9b8ab','#5f748a','#7d6b86','#d3a6a1','#f3eadb','#3f3a42'];
+const HAIR=['#2b2733','#4a3229','#74492f','#a9743f','#e6c27a','#bf6a3c','#a19ea8','#f1eadb','#e58aa6','#6f9be0','#6fb09a','#a38ad6'];
+const CLOTH=['#3c63c4','#f2955f','#f7d070','#6fae93','#a9d8d2','#86b8ea','#a98be0','#f4a3bd','#fff6e0','#2f3460'];
 const OPTIONS={
  hair:[['short','Short'],['spiky','Spiky'],['curls','Curls'],['afro','Afro'],['bob','Bob'],['long','Long'],['wavy','Wavy'],['pony','Ponytail'],['buns','Two buns'],['topknot','Top bun'],['braids','Braids'],['locs','Locs'],['scarf','Headscarf'],['none','No hair']],
  eyes:[['dots','Dots'],['big','Open'],['happy','Smiling'],['wink','Wink'],['lash','Lashes'],['sleepy','Sleepy']],
@@ -44,13 +44,13 @@ function hairParts(s){
  case'buns':return[dots([[-40,-48,21],[40,-48,21]]),cap];
  case'topknot':return['<circle cx="0" cy="-68" r="22"/>',cap];
  case'braids':return['',cap+dots([[-50,8,11],[-53,25,11],[-55,42,11],[-55,58,10],[50,8,11],[53,25,11],[55,42,11],[55,58,10]])];
- case'locs':return['<g fill="none" stroke="var(--hair)" stroke-width="13" stroke-linecap="round"><path d="M-44-20Q-60 20-54 54M-34-30Q-44 30-38 66M44-20Q60 20 54 54M34-30Q44 30 38 66M-14-30V60M14-30V60"/></g>',cap+'<g fill="none" stroke="#6d1c3066" stroke-width="2.5"><path d="M-20-50Q-30-34-30-24M0-54V-18M20-50Q30-34 30-24"/></g>'];
- case'scarf':return['<path d="M-50 20C-64 54-50 74 0 74S64 54 50 20Z"/>','<path fill-rule="evenodd" d="M0-60C-38-60-58-34-57 0C-56 38-32 58 0 58S56 38 57 0C58-34 38-60 0-60ZM0-36C24-36 38-20 38 4C38 28 22 42 0 42S-38 28-38 4C-38-20-24-36 0-36Z"/><path d="M-40 34C-20 62 24 62 46 28" fill="none" stroke="#6d1c3066" stroke-width="3" stroke-linecap="round"/>'];
+ case'locs':return['<g fill="none" stroke="var(--hair)" stroke-width="13" stroke-linecap="round"><path d="M-44-20Q-60 20-54 54M-34-30Q-44 30-38 66M44-20Q60 20 54 54M34-30Q44 30 38 66M-14-30V60M14-30V60"/></g>',cap+'<g fill="none" stroke="#2a316366" stroke-width="2.5"><path d="M-20-50Q-30-34-30-24M0-54V-18M20-50Q30-34 30-24"/></g>'];
+ case'scarf':return['<path d="M-50 20C-64 54-50 74 0 74S64 54 50 20Z"/>','<path fill-rule="evenodd" d="M0-60C-38-60-58-34-57 0C-56 38-32 58 0 58S56 38 57 0C58-34 38-60 0-60ZM0-36C24-36 38-20 38 4C38 28 22 42 0 42S-38 28-38 4C-38-20-24-36 0-36Z"/><path d="M-40 34C-20 62 24 62 46 28" fill="none" stroke="#2a316366" stroke-width="3" stroke-linecap="round"/>'];
  }return['','']}
 // The head is drawn on a 47-unit circle and scaled down, which keeps the figure's proportions adult.
 const HEAD=.5;
 function avatar(l){
- const skin=SKIN[l.skin],hc=HAIR[l.hairC],tc=CLOTH[l.topC],bc=CLOTH[l.bottomC],ft=l.skin>4?'#1d0c0c':'#43202a';
+ const skin=SKIN[l.skin],hc=HAIR[l.hairC],tc=CLOTH[l.topC],bc=CLOTH[l.bottomC],ft=l.skin>4?'#1a1020':'#3a2a35';
  const[hb,hf]=hairParts(l.hair),dress=l.top==='dress',overall=l.top==='dungarees',ln=`stroke="${INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
  const eye={dots:'<circle cx="-14" cy="3" r="3.4"/><circle cx="14" cy="3" r="3.4"/>',
   big:`<g fill="#fffdf9" stroke="${ft}" stroke-width="2.4"><ellipse cx="-14" cy="3" rx="7.5" ry="6"/><ellipse cx="14" cy="3" rx="7.5" ry="6"/></g><circle cx="-13.500" cy="3" r="3.4"/><circle cx="14.500" cy="3" r="3.4"/>`,
@@ -69,13 +69,13 @@ function avatar(l){
   square:`<g ${gs}><rect x="-27" y="-6" width="23" height="18" rx="4"/><rect x="4" y="-6" width="23" height="18" rx="4"/><path fill="none" d="M-4 1H4M-27 0L-38-2M27 0L38-2"/></g>`,
   shades:`<g fill="${ft}"><path d="M-28-6H-3V3Q-5 13-16 13T-28 3ZM3-6H28V3Q26 13 15 13T3 3Z"/><path d="M-38-6H38V-3H-38Z"/></g>`}[l.glasses];
  const es=`stroke="${INK}" stroke-width="3.400" stroke-linejoin="round" stroke-linecap="round"`;
- const ex={none:'',flower:`<g transform="translate(33 -30)" fill="#fffdf9" ${es}>`+dots([[0,-9,6.5],[9,-3,6.5],[6,8,6.5],[-6,8,6.5],[-9,-3,6.5]])+`<circle r="4.500" fill="${INK}"/></g>`,
-  headband:`<path d="M-41-22Q0-48 41-22" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-41-22Q0-48 41-22" fill="none" stroke="#e8cfc4" stroke-width="7" stroke-linecap="round"/>`,
-  beanie:`<g ${es}><path fill="#d9c9b8" d="M-43-20C-43-52-24-66 0-66S43-52 43-20Z"/><rect x="-46" y="-30" width="92" height="17" rx="6" fill="#f3eadb"/></g>`,
-  cap:`<g ${es}><path fill="#8a2338" d="M-43-20C-43-50-24-62 0-62S43-50 43-20Z"/><path fill="#8a2338" d="M4-26H54Q66-24 62-16H4Z"/></g>`,
-  bow:`<g transform="translate(26 -44) rotate(18)" fill="#8a2338" ${es}><path d="M0 0L-18-10Q-22 0-18 10ZM0 0L18-10Q22 0 18 10Z"/></g>`,
+ const ex={none:'',flower:`<g transform="translate(33 -30)" fill="#fffdf9" ${es}>`+dots([[0,-9,6.5],[9,-3,6.5],[6,8,6.5],[-6,8,6.5],[-9,-3,6.5]])+`<circle r="4.500" fill="#f7b84e"/></g>`,
+  headband:`<path d="M-41-22Q0-48 41-22" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-41-22Q0-48 41-22" fill="none" stroke="#f7d070" stroke-width="7" stroke-linecap="round"/>`,
+  beanie:`<g ${es}><path fill="#a98be0" d="M-43-20C-43-52-24-66 0-66S43-52 43-20Z"/><rect x="-46" y="-30" width="92" height="17" rx="6" fill="#f3eadb"/></g>`,
+  cap:`<g ${es}><path fill="#f2955f" d="M-43-20C-43-50-24-62 0-62S43-50 43-20Z"/><path fill="#f2955f" d="M4-26H54Q66-24 62-16H4Z"/></g>`,
+  bow:`<g transform="translate(26 -44) rotate(18)" fill="#f4a3bd" ${es}><path d="M0 0L-18-10Q-22 0-18 10ZM0 0L18-10Q22 0 18 10Z"/></g>`,
   aid:`<path d="M42-6Q54-5 51 7T44 19" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><circle cx="43" cy="19" r="4" fill="${INK}"/>`,
-  star:`<path transform="translate(-30 -28) scale(.8)" fill="#fffdf9" ${es} d="M0-16L5-5L17-4L8 4L11 15L0 9L-11 15L-8 4L-17-4L-5-5Z"/>`}[l.extra];
+  star:`<path transform="translate(-30 -28) scale(.8)" fill="#ffd45e" ${es} d="M0-16L5-5L17-4L8 4L11 15L0 9L-11 15L-8 4L-17-4L-5-5Z"/>`}[l.extra];
  const torso='M-8-153Q-20-151-20-143L-16-112L-17-84H17L16-112L20-143Q20-151 8-153Q0-147-8-153Z';
  const neck=`<path d="M-6-164V-151Q0-144 6-151V-164Z" fill="${skin}" ${ln}/>`;
  const body=neck+(dress?`<path fill="${tc}" ${ln} d="M-8-153Q-20-151-20-143L-15-114L-29-46Q0-40 29-46L15-114L20-143Q20-151 8-153Q0-147-8-153Z"/><path d="M-15-114Q0-110 15-114M-9-100L-14-58M8-100L12-58" ${ln} fill="none" opacity=".7"/>`
@@ -87,7 +87,7 @@ function avatar(l){
  const slv=overall?'#fffdf9':tc,legC=overall?tc:bc,legT=dress?0:overall?.95:{trousers:.95,shorts:.46,skirt:0}[l.bottom];
  const two=(k,c,w)=>`<path class="${k}" stroke="${INK}" stroke-width="${w+4}"/><path class="${k}" stroke="${c}" stroke-width="${w}"/>`;
  const limb=c=>`<g class="${c}"><circle r="6.500" fill="${skin}" stroke="${INK}" stroke-width="2"/>${two('sk',skin,8)}${two('sl',slv,11)}</g>`;
- const leg=c=>`<g class="${c}">${two('sk',skin,9)}${legT?two('sl',legC,13):''}<path class="shoe" fill="#43202a" stroke="${INK}" stroke-width="2" stroke-linejoin="round" d="M-6-9H4Q6-5 13-4Q16-3 16 0H-6Z"/></g>`;
+ const leg=c=>`<g class="${c}">${two('sk',skin,9)}${legT?two('sl',legC,13):''}<path class="shoe" fill="#2a3163" stroke="${INK}" stroke-width="2" stroke-linejoin="round" d="M-6-9H4Q6-5 13-4Q16-3 16 0H-6Z"/></g>`;
  return `<g class="av" data-sleeve="${{hoodie:.93,stripe:.9}[l.top]||.42}" data-leg="${legT}" style="--hair:${hc}">
  <g class="hd"><g fill="${hc}" stroke="${INK}" stroke-width="4" paint-order="stroke" stroke-linejoin="round" transform="scale(.86 1)">${hb}</g></g>${leg('ll')}${leg('rl')}<g class="bd">${body}</g>
  <g class="hd"><g fill="${skin}" stroke="${INK}" stroke-width="4"><ellipse cx="-39" cy="6" rx="6" ry="8"/><ellipse cx="39" cy="6" rx="6" ry="8"/><path d="M-39-6C-39-34-24-48 0-48S39-34 39-6C39 26 22 47 0 47S-39 26-39-6Z"/></g>
