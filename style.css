@@ -130,3 +130,4 @@ dialog{border:0;background:none;padding:20px;width:min(580px,100%);color:var(--i
 @media(max-width:860px){[data-sky=night] .stage{background:var(--grain),radial-gradient(90% 26% at 66% 92%,#ffb98a 0,#ee8ab3e6 44%,transparent),radial-gradient(90% 40% at 100% 62%,#7a5fd6 0,transparent),radial-gradient(90% 40% at 0 80%,#4d55c4 0,transparent),#24439b}}
 #v-today .left button:not(.big):not(.soft),#prev,#next{color:var(--ink)}
 footer,footer *{color:#3b4066}
+@media(max-width:860px){[data-view=today][data-sky=night] #bubble{background:#1f265080;box-shadow:0 0 0 3px #1f265080;border-radius:2px;text-decoration:none}}
